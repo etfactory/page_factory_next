@@ -94,3 +94,9 @@ updated: 2026-07-22
   preference: Use self-hosted Pretendard instead of Noto Sans KR for the primary sans and display typography.
   implementation: Load the provided Pretendard WOFF2 files through `next/font/local` for weights 100–900 and expose them as `--font-pretendard`; preserve the separate mono heading stack.
   source: User correction on 2026-07-22.
+
+- status: pending
+  scope: component/hero-profile-image
+  preference: Match the profile image to the inner dashed square rather than filling the outer hero card.
+  implementation: Keep the image centered at 72% of the card's inner width to match the guide's 14% inset on each side, preserving its square aspect ratio.
+  source: User correction on 2026-11-15.

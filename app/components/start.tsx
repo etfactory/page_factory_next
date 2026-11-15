@@ -36,12 +36,12 @@ export default function StartSection({ locale = "ko" }: { locale?: "ko" | "en" }
             <span className={styles.logoFrame} aria-hidden="true" />
             <span className={styles.logoCross} aria-hidden="true" />
             <Image
-              src="/logo/2FD.svg"
-              alt="etfactory logo"
+              src="/ffd_profile.png"
+              alt="etfactory profile"
               width={281}
               height={281}
-              sizes="(min-width: 768px) 176px, 96px"
-              className={`theme-logo h-24 w-24 md:h-44 md:w-44 ${styles.logoImage}`}
+              sizes="(min-width: 1024px) 258px, (min-width: 768px) 201px, 103px"
+              className={`theme-logo ${styles.logoImage}`}
             />
           </div>
         </div>
