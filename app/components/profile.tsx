@@ -13,11 +13,14 @@ export default function ProfileSection({ locale = "ko" }: { locale?: "ko" | "en"
         <SectionAssembly label="type" accent="purple">
         <div className="mb-16 max-w-[720px] border-l-2 border-[var(--pf-signal)] pl-5 text-left md:pl-8">
           <p className="mb-5 text-[1.125rem] leading-[1.7]">
-            {locale === "ko" ? "안녕하세요! 모바일 어플리케이션 개발자 오은택입니다." : "Hello! I’m Euntaek Oh, a mobile application developer."}
+            {locale === "ko"
+              ? "모바일 앱의 사용 흐름을 설계하고 구현합니다. Android와 iOS 네이티브 앱을 개발했고, React Native와 Flutter를 활용한 크로스 플랫폼 앱 개발 경험도 있습니다."
+              : "I design and build mobile app experiences. I’ve developed native apps for Android and iOS, as well as cross-platform apps with React Native and Flutter."}
           </p>
           <p className="mb-5 text-[1.125rem] leading-[1.7]">
-            {locale === "ko" ? <>Android와 iOS 네이티브 앱 개발 경험이 있으며, <br className="hidden md:block" />
-            React Native와 Flutter를 활용한 크로스 플랫폼 앱 개발에도 능숙합니다.</> : <>I have experience building native Android and iOS apps, as well as cross-platform apps with React Native and Flutter.</>}
+            {locale === "ko"
+              ? "웹에서는 React로 프론트엔드를, Spring Boot, NestJS, FastAPI로 백엔드를 개발합니다."
+              : "I also build web frontends with React and backends with Spring Boot, NestJS, and FastAPI."}
           </p>
         </div>
 

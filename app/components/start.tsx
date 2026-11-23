@@ -11,24 +11,24 @@ export default function StartSection({ locale = "ko" }: { locale?: "ko" | "en" }
           <span className={styles.measurement}>01 / INTRO</span>
         </div>
         <div className={styles.copy}>
-          <p className={`pf-eyebrow ${styles.eyebrow}`}>Mobile Application Developer · Portfolio</p>
+          <p lang="en" className={`pf-eyebrow ${styles.eyebrow}`}>Software Developer · Portfolio</p>
           <div className={styles.headlineWrap}>
             <span className={styles.textFrame} aria-hidden="true" />
             <h1 className={styles.headline}>
               {locale === "ko" ? <>
                 <span className={styles.headlineLine}>안녕하세요.</span>{" "}
-                <span className={styles.headlineLine}>모바일 앱의 흐름을 설계하고</span>{" "}
+                <span className={styles.headlineLine}>소프트웨어의 흐름을 설계하고</span>{" "}
                 <span className={styles.headlineLine}>구현하는 개발자 오은택입니다.</span>
               </> : <>
                 <span className={styles.headlineLine}>Hello, I’m Euntaek Oh.</span>{" "}
                 <span className={styles.headlineLine}>I design and build</span>{" "}
-                <span className={styles.headlineLine}>mobile app experiences.</span>
+                <span className={styles.headlineLine}>software experiences.</span>
               </>}
             </h1>
           </div>
           <div className={styles.disciplines}>
             <span className={styles.signal} aria-hidden="true" />
-            Android · iOS · Cross-platform
+            <span className={styles.disciplineText}>Mobile · Frontend · Backend</span>
           </div>
         </div>
         <div className={styles.logoColumn}>

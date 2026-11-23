@@ -3,7 +3,7 @@ import HomePage from "../components/home-page";
 
 export const metadata: Metadata = {
   title: "pageFactory",
-  description: "The portfolio of Euntaek Oh, a mobile application developer.",
+  description: "Euntaek Oh’s software development portfolio, featuring mobile apps, web interfaces, and backend services.",
   alternates: {
     canonical: "https://etfactory.dev/en",
     languages: { ko: "https://etfactory.dev/", en: "https://etfactory.dev/en", "x-default": "https://etfactory.dev/" },
