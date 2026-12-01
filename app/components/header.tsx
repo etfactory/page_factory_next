@@ -5,12 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./theme-toggle";
+import LanguageToggle from "./language-toggle";
 
 export default function Navigator() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isEnglish = pathname === "/en";
-  const isHome = pathname === "/" || isEnglish;
+  const isEnglish = pathname.endsWith("/en");
+  const isHome = pathname === "/" || pathname === "/en";
   const homePath = isEnglish ? "/en" : "/";
 
   useEffect(() => {
@@ -82,16 +83,9 @@ export default function Navigator() {
           <NavbarLink href="contact_section">Contact</NavbarLink>
         </div>
         {isHome && (
-          <Link
-            href={isEnglish ? "/" : "/en"}
-            hrefLang={isEnglish ? "ko" : "en"}
-            aria-label={isEnglish ? "Current language: English. Switch to Korean" : "현재 언어: 한국어. 영어로 전환"}
-            onClick={closeMenu}
-            className="inline-flex h-10 w-[72px] shrink-0 items-center rounded-full border border-[var(--pf-border-subtle)] bg-[var(--pf-bg-surface)] p-[3px] font-mono text-xs font-bold no-underline transition-colors hover:border-[var(--pf-border-strong)] md:ml-2"
-          >
-            <span aria-hidden="true" className={`flex h-8 w-8 items-center justify-center rounded-full ${isEnglish ? "text-[var(--pf-text-secondary)]" : "bg-[var(--pf-action-primary)] text-[var(--pf-action-on-primary)]"}`}>KO</span>
-            <span aria-hidden="true" className={`flex h-8 w-8 items-center justify-center rounded-full ${isEnglish ? "bg-[var(--pf-action-primary)] text-[var(--pf-action-on-primary)]" : "text-[var(--pf-text-secondary)]"}`}>EN</span>
-          </Link>
+          <div className="md:ml-2">
+            <LanguageToggle locale={isEnglish ? "en" : "ko"} href={isEnglish ? "/" : "/en"} onClick={closeMenu} />
+          </div>
         )}
         <div className="md:ml-2">
           <ThemeToggle locale={isEnglish ? "en" : "ko"} />
