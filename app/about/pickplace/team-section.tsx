@@ -1,4 +1,6 @@
 import { FaGithub } from "react-icons/fa";
+import PresentationViewer from "@/app/components/presentation-viewer";
+import { pickPlacePresentation } from "./presentation";
 import project from "./pickplace.module.css";
 import styles from "./team-section.module.css";
 
@@ -101,6 +103,7 @@ export default function TeamSection({ locale }: { locale: "ko" | "en" }) {
             </dl>
           </div>
         </div>
+        <PresentationViewer deck={pickPlacePresentation(locale)} locale={locale} className={styles.presentation} />
       </div>
     </section>
   );

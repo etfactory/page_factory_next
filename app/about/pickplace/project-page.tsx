@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FiBarChart2, FiCoffee, FiCompass, FiPlay } from "react-icons/fi";
 import { PickPlaceFooter, PickPlaceHeader } from "./project-shell";
 import BackgroundSection from "./background-section";
+import { StatGroup, StatNumber } from "./animated-stats";
 import TeamSection from "./team-section";
 import { projectCopy } from "./project-copy";
 import styles from "./pickplace.module.css";
@@ -84,12 +85,15 @@ export default function ProjectPage({ locale }: { locale: "ko" | "en" }) {
           <h2 id="case-title">{caseStudy.title}</h2>
           <p className={styles.sectionIntro}>{caseStudy.intro}</p>
           <dl className={styles.indicators}>
-            {caseStudy.indicators.map(({ label, value, unit, note }) => (
-              <div key={label}>
+            {caseStudy.indicators.map(({ label, value, fractionDigits, unit, note }) => (
+              <StatGroup as="div" key={label}>
                 <dt>{label}</dt>
-                <dd><strong>{value}</strong>{unit && <span>{unit}</span>}</dd>
+                <dd>
+                  <strong><StatNumber value={value} locale={locale} fractionDigits={fractionDigits} /></strong>
+                  {unit && <span>{unit}</span>}
+                </dd>
                 <dd className={styles.note}>{note}</dd>
-              </div>
+              </StatGroup>
             ))}
           </dl>
           <div className={styles.caseMethod}>

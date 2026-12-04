@@ -1,0 +1,19 @@
+.presentation {
+  --pf-border-subtle: #343b36;
+  --pf-bg-surface: #111;
+  --pf-bg-subtle: #222;
+  --pf-text-primary: #fff;
+  --pf-text-secondary: #d1d5db;
+  --pf-focus-ring: #0099cc;
+  max-width: 64rem;
+  margin-inline: auto;
+  color-scheme: dark;
+  text-align: left;
+}
+
+.presentation h3 {
+  font-family: paperozi, var(--pf-font-sans);
+  font-size: clamp(1.35rem, 3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+}

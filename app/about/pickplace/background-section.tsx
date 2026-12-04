@@ -1,4 +1,4 @@
-import ChartFigure from "./chart-figure";
+import { StatGroup, StatNumber } from "./animated-stats";
 import project from "./pickplace.module.css";
 import styles from "./background-section.module.css";
 
@@ -17,7 +17,7 @@ const copy = {
     employmentContext: "2025년 · 전국 취업자 기준",
     approximate: "약 ",
     countLabel: "국내 자영업자",
-    count: "약 562만 명",
+    count: { prefix: "약 ", value: 562, fractionDigits: 0, suffix: "만 명" },
     countDescription: "취업자 다섯 명 중 한 명꼴이에요.",
     sourceLabel: "자료",
     employmentSource: "국가데이터처, 2025년 연간 고용동향",
@@ -33,7 +33,7 @@ const copy = {
     employmentContext: "2025 · All employed people in South Korea",
     approximate: "≈",
     countLabel: "Self-employed workers in South Korea",
-    count: "About 5.62 million",
+    count: { prefix: "About ", value: 5.62, fractionDigits: 2, suffix: " million" },
     countDescription: "Roughly one in five people with a job was self-employed.",
     sourceLabel: "Source",
     employmentSource: "Ministry of Data and Statistics, 2025 annual employment trends",
@@ -53,7 +53,7 @@ export default function BackgroundSection({ locale }: { locale: "ko" | "en" }) {
         <h2 id="background-title">{text.title}</h2>
         <p className={project.sectionIntro}>{text.intro}</p>
         <div className={styles.charts}>
-          <ChartFigure>
+          <StatGroup as="figure" className={styles.chart}>
             <figcaption>
               <h3>{text.employmentTitle}</h3>
               <p className={styles.context}>{text.employmentContext}</p>
@@ -63,36 +63,43 @@ export default function BackgroundSection({ locale }: { locale: "ko" | "en" }) {
                 <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
                   <defs>
                     <mask id="pickplace-ring-reveal">
-                      <circle className={styles.sweep} cx="60" cy="60" r="48" pathLength="100"
+                      <circle className={styles.trackSweep} cx="60" cy="60" r="48" pathLength="100"
                         stroke="white" strokeWidth="20" strokeDasharray="100 100" />
                     </mask>
                   </defs>
                   <g transform="rotate(-90 60 60)" mask="url(#pickplace-ring-reveal)" strokeWidth="16">
                     <circle cx="60" cy="60" r="48" stroke="var(--line)" />
-                    <circle cx="60" cy="60" r="48" stroke="var(--pine)" pathLength="100" strokeDasharray="20 80" />
+                    <circle className={styles.sweep} cx="60" cy="60" r="48" stroke="var(--pine)" pathLength="100" strokeDasharray="20 100" />
                   </g>
                 </svg>
-                <span className={styles.percent}>{text.approximate}<b>20</b>%</span>
+                <span className={styles.percent}>
+                  {text.approximate}<b><StatNumber value={20} locale={locale} fractionDigits={0} duration={1100} /></b>%
+                </span>
               </div>
               <div className={styles.count}>
                 <p>{text.countLabel}</p>
-                <strong>{text.count}</strong>
+                <strong>
+                  {text.count.prefix}<StatNumber value={text.count.value} locale={locale} fractionDigits={text.count.fractionDigits} duration={1100} />{text.count.suffix}
+                </strong>
                 <p>{text.countDescription}</p>
               </div>
             </div>
             <p className={styles.source}>
               {text.sourceLabel} · <a href="https://mods.go.kr/board.es?act=view&bid=210&list_no=443017&mid=a10301030200">{text.employmentSource}</a>
             </p>
-          </ChartFigure>
-          <ChartFigure>
+          </StatGroup>
+          <StatGroup as="figure" className={styles.chart}>
             <figcaption>
               <h3>{text.challengesTitle}</h3>
               <p className={styles.context}>{text.challengesContext}</p>
             </figcaption>
             <ul className={styles.bars}>
-              {challenges.map((challenge) => (
+              {challenges.map((challenge, index) => (
                 <li key={challenge.ko}>
-                  <div className={styles.barLabel}><span>{challenge[locale]}</span><b>{challenge.percent.toFixed(1)}%</b></div>
+                  <div className={styles.barLabel}>
+                    <span>{challenge[locale]}</span>
+                    <b><StatNumber value={challenge.percent} locale={locale} fractionDigits={1} duration={850} delay={index * 90} />%</b>
+                  </div>
                   <div className={styles.track} aria-hidden="true">
                     <span className={styles.fill} style={{ width: challenge.percent + "%" }} />
                   </div>
@@ -102,7 +109,7 @@ export default function BackgroundSection({ locale }: { locale: "ko" | "en" }) {
             <p className={styles.source}>
               {text.sourceLabel} · <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066231&cbIdx=86">{text.challengesSource}</a>
             </p>
-          </ChartFigure>
+          </StatGroup>
         </div>
       </div>
     </section>

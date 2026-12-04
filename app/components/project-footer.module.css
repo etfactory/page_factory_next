@@ -1,0 +1,20 @@
+.inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(calc(100% - 2 * var(--gutter, 1.5rem)), var(--content, 64rem));
+  margin-inline: auto;
+  padding-block: 3rem;
+  background: var(--project-footer-art, none) right bottom / auto 3.3rem no-repeat;
+}
+
+.brand { display: flex; align-items: center; margin-bottom: .65rem; }
+.credits p { margin: .3rem 0 0; font-size: .87rem; line-height: 1.6; word-break: keep-all; }
+.portfolio { display: inline-flex; flex: none; align-items: center; width: 120px; min-height: 44px; }
+.portfolio img { display: block; width: 100%; height: auto; }
+.portfolio:hover { box-shadow: inset 0 -1px currentColor; }
+
+@media (max-width: 560px) {
+  .inner { flex-direction: column; }
+}

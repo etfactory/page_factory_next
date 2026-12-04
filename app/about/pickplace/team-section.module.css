@@ -1,4 +1,12 @@
 .team { background: var(--sage); }
+.presentation {
+  --pf-border-subtle: var(--line);
+  --pf-bg-surface: var(--paper);
+  --pf-bg-subtle: var(--sage);
+  --pf-text-primary: var(--pine);
+  --pf-text-secondary: var(--secondary);
+  --pf-focus-ring: var(--leaf);
+}
 .team [lang="en"] { font-family: var(--pf-font-mono); }
 .team h2 span { display: inline-block; color: var(--leaf); font-size: .62em; letter-spacing: -.035em; }
 

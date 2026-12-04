@@ -31,7 +31,7 @@ export default function LanguageToggle({ locale, href, preserveSection, onClick 
         if (!article || !header) return;
 
         const readingLine = header.getBoundingClientRect().bottom + window.innerHeight * 0.2;
-        const sections = article.querySelectorAll<HTMLElement>(":scope > section[id]");
+        const sections = article.querySelectorAll<HTMLElement>("section[id]");
         const current = Array.from(sections).reverse().find(section => section.getBoundingClientRect().top <= readingLine);
         if (current) {
           event.preventDefault();

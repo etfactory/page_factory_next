@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiGrid } from "react-icons/fi";
 import LanguageToggle from "@/app/components/language-toggle";
+import ProjectFooter from "@/app/components/project-footer";
 import styles from "./pickplace.module.css";
 
 type LocaleProps = { locale: "ko" | "en" };
@@ -56,22 +57,12 @@ export function PickPlaceHeader({ locale }: LocaleProps) {
 export function PickPlaceFooter({ locale }: LocaleProps) {
   const english = locale === "en";
   return (
-    <footer className={styles.footer}>
-      <div className={styles.footerInner}>
-        <div>
-          <Brand />
-          <p>{english ? "Kongju National University · Industry–Academic Capstone Design II, Fall 2026" : "국립공주대학교 · 2026년 2학기 산학캡스톤디자인프로젝트 II"}</p>
-          <p>{english ? "Team GroundBreakers" : "터잡이 · GroundBreakers"}</p>
-        </div>
-        <Link href={(english ? "/en" : "/") + "#portfolio_section"} className={styles.portfolioLogo}>
-          <Image
-            src="/logo/page factory black.svg"
-            alt={english ? "pageFactory portfolio" : "pageFactory 포트폴리오"}
-            width={1064}
-            height={159}
-          />
-        </Link>
-      </div>
-    </footer>
+    <ProjectFooter
+      className={styles.footer}
+      locale={locale}
+      brand={<Brand />}
+      course={english ? "Kongju National University · Capstone Design II, Fall 2026" : "국립공주대학교 · 2026년 2학기 캡스톤디자인프로젝트 II"}
+      team={english ? "Team GroundBreakers" : "터잡이 · GroundBreakers"}
+    />
   );
 }

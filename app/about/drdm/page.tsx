@@ -3,6 +3,9 @@
 import React from 'react';
 import FadeInSection from '@/app/components/scrollfadein';
 import Header from '@/app/components/header';
+import PresentationViewer from '@/app/components/presentation-viewer';
+import { drdmPresentation } from './presentation';
+import styles from './presentation.module.css';
 
 export default function DrDMAboutPage() {
   return (
@@ -241,30 +244,9 @@ export default function DrDMAboutPage() {
                 </div>
               ))}
             </div>
-
-            {/* Presentation Viewer Section */}
-            <div className="mt-32 mb-16 max-w-5xl mx-auto w-full text-left">
-              <div className="text-center mb-10">
-                <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: 'paperozi' }}>Presentation Material</h3>
-                <p className="text-gray-400">Dr.DM 프로젝트 기획 및 설계 발표 자료</p>
-              </div>
-              {/* Presentation Viewer Container */}
-              <div className="w-full bg-[#111] border border-white/10 rounded-2xl shadow-2xl overflow-hidden relative h-[50vh] md:h-auto md:aspect-video">
-                <div className="absolute inset-0 overflow-auto" style={{ WebkitOverflowScrolling: 'touch' }}>
-                  <iframe
-                    src="/pdf/drdm/presentation.pdf#view=FitH"
-                    className="border-none"
-                    style={{ width: '1px', minWidth: '100%', height: '100%', minHeight: '100%' }}
-                    title="Dr.DM Presentation"
-                  />
-                </div>
-              </div>
-              <p className="text-center text-sm text-gray-500 mt-4">
-                만약 뷰어가 정상적으로 로드되지 않는다면 <a href="/pdf/drdm/presentation.pdf" target="_blank" rel="noopener noreferrer" className="text-[#0099cc] hover:underline">여기</a>를 눌러 직접 확인하실 수 있습니다.
-              </p>
-            </div>
           </div>
         </FadeInSection>
+        <PresentationViewer deck={drdmPresentation} locale="ko" className={styles.presentation} />
       </section>
     </main>
   );
@@ -277,7 +259,7 @@ function ArchitectureTabs() {
     { id: 'frontend', label: 'Frontend' },
     { id: 'backend', label: 'Backend' },
     { id: 'ai', label: 'AI' },
-  ];
+  ] as const;
 
   const content = {
     frontend: (
@@ -407,24 +389,24 @@ function ArchitectureTabs() {
   };
 
   return (
-    <div className="bg-[#111]/80 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
-      <div className="flex items-center justify-between border-b border-white/10 pr-2 md:pr-4">
-        <div className="flex overflow-x-auto hide-scrollbar w-full">
-          {tabs.map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-1 py-4 px-6 text-sm md:text-base font-[paperozi] font-semibold whitespace-nowrap border-b-2 transition-all duration-300 ${activeTab === tab.id
-                ? tab.id === 'frontend' ? 'text-[#0099cc] border-[#0099cc] bg-[#0099cc]/10'
-                  : tab.id === 'backend' ? 'text-purple-400 border-purple-400 bg-purple-500/10'
-                    : 'text-blue-400 border-blue-400 bg-blue-500/10'
-                : 'border-transparent text-gray-500 hover:text-gray-300 hover:bg-white/5'
-                }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+    <div id="architecture-tabs" className="bg-[#111]/80 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
+      <div className="grid grid-cols-3 border-b border-white/10">
+        {tabs.map(tab => (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`min-w-0 px-1 py-4 text-sm md:text-base font-[paperozi] font-semibold whitespace-nowrap border-b-2 transition-colors duration-300 ${activeTab === tab.id
+              ? tab.id === 'frontend' ? 'text-[#0099cc] border-[#0099cc] bg-[#0099cc]/10'
+                : tab.id === 'backend' ? 'text-purple-400 border-purple-400 bg-purple-500/10'
+                  : 'text-blue-400 border-blue-400 bg-blue-500/10'
+              : 'border-transparent text-gray-500 hover:text-gray-300 hover:bg-white/5'
+              }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
       <div className="p-8 md:p-10 min-h-[300px]">
         {content[activeTab]}

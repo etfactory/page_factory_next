@@ -1,0 +1,16 @@
+.footer {
+  border-top: 1px solid #343b36;
+  background: #0a0a0a;
+  color: #d1d5db;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: #fff;
+  font: 700 1.45rem/1.25 paperozi, var(--pf-font-sans);
+}
+
+.footer a img { filter: invert(1); }
+.footer a:focus-visible { outline-color: #0099cc; }

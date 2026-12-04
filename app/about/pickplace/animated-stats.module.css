@@ -1,0 +1,14 @@
+.number {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.finalValue, .counter { grid-area: 1 / 1; }
+.counter { display: none; text-align: end; user-select: none; pointer-events: none; }
+
+/* The final value reserves the full width and remains available to screen readers. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .number[data-animating] > .finalValue { opacity: 0; }
+  .number[data-animating] > .counter { display: block; }
+}
