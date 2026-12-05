@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../scene-tracker.module.css";
-import { releaseNotes } from "./release-notes";
+import { releaseNotes, releaseVersionRange } from "./release-notes";
 import styles from "./updates.module.css";
 
 export function UpdatesContent({ language }: { language: "ko" | "en" }) {
@@ -35,7 +35,7 @@ export function UpdatesContent({ language }: { language: "ko" | "en" }) {
       <section className={styles.content} aria-labelledby="releases-heading">
         <div className={styles.intro}>
           <h2 id="releases-heading">{en ? "Version history" : "버전별 변경사항"}</h2>
-          <span>1.0 — 1.0.3</span>
+          <span>{releaseVersionRange.oldest} — {releaseVersionRange.latest}</span>
         </div>
         <div className={styles.list}>
           {releaseNotes.map((release) => {
