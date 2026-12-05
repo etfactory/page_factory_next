@@ -33,6 +33,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/react-modal": "^3.16.3",
+    "baseline-browser-mapping": "^2.11.42",
     "prisma": "^5.22.0",
     "tailwindcss": "^4",
     "typescript": "^5"

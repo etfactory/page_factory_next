@@ -136,100 +136,35 @@ export default function SceneTrackerPage() {
           <a href="#experience">Experience</a>
           <a href="#system">System</a>
           <a href="#status">Status</a>
-          <a href="#download">Download</a>
           <Link href="/about/scene-tracker/updates">Updates</Link>
           <Link href="/about/scene-tracker/privacy-policy">Privacy</Link>
         </nav>
-        <span className={styles.headerLabel}>PROJECT PAGE</span>
+        <a className={styles.downloadLink} href="#download">앱 다운로드 <span aria-hidden="true">↓</span></a>
       </header>
 
-      <section className={styles.hero}>
-        <div className={styles.heroGrid} aria-hidden="true" />
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>
-            <span /> K-CONTENT TRAVEL COMPANION
-          </p>
-          <h1>
-            장면을 따라,
-            <br />
-            <em>여행이 시작됩니다.</em>
-          </h1>
-          <p className={styles.heroDescription}>
-            Scene Tracker는 영상 콘텐츠 속 촬영지 후보를 공개 검색 근거와
-            연결하고, 주변 관광정보와 날씨, 코스와 방문 기록까지 더해 실제
-            여행으로 이어주는 모바일 서비스입니다. 사용자의 촬영지 제보도
-            운영자 검수를 거쳐 새로운 여행 정보가 됩니다.
-          </p>
-          <div className={styles.heroActions}>
-            <a href="#experience" className={styles.primaryButton}>
-              프로젝트 살펴보기
-              <span aria-hidden="true">↘</span>
-            </a>
-            <span className={styles.heroMeta}>
-              REACT NATIVE · NESTJS · POSTGRESQL<br />
-              PUBLIC DATA · GEMINI GROUNDING
-            </span>
+      <section className={styles.hero} aria-labelledby="scene-title">
+        <div className={styles.heroArtwork}>
+          <div className={styles.heroCopy}>
+            <p className={styles.heroBrand} lang="en">SCENE TRACKER</p>
+            <h1 id="scene-title">
+              장면을 따라,<br />
+              <em>여행이 시작됩니다.</em>
+            </h1>
           </div>
+          <Image
+            className={styles.postcard}
+            src="/images/scene-tracker/seoul-postcard.webp"
+            width={464}
+            height={348}
+            alt=""
+            loading="eager"
+            unoptimized
+          />
         </div>
-
-        <div className={styles.phoneStage} aria-label="Scene Tracker 홈 화면 미리보기">
-          <span className={styles.orbitOne} />
-          <span className={styles.orbitTwo} />
-          <div className={styles.phone}>
-            <div className={styles.phoneTop}>
-              <div className={styles.phoneStatus}>
-                <b>9:41</b>
-                <span>● ● ▰</span>
-              </div>
-              <div className={styles.phoneNav}>
-                <b>SCENE TRACKER</b>
-                <span>○</span>
-              </div>
-              <h2>
-                여행자님,
-                <br />
-                어떤 장면을 만나볼까요?
-              </h2>
-              <div className={styles.travelPrompt}>
-                <i>✓</i>
-                <span>
-                  <b>내 여행 조건이 적용되어 있어요</b>
-                  <small>동행과 이동수단에 맞춰 안내해요</small>
-                </span>
-                <strong>›</strong>
-              </div>
-            </div>
-            <div className={styles.phoneSheet}>
-              <div className={styles.search}>⌕　작품명이나 여행지 검색</div>
-              <div className={styles.quickMenu}>
-                {["촬영지", "여행지", "내 저장", "여행 조건"].map((item, i) => (
-                  <span key={item}>
-                    <i>{["▣", "⌖", "♡", "☷"][i]}</i>
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <div className={styles.phoneSectionTitle}>
-                <b>작품으로 떠나는 여행</b>
-                <small>추천</small>
-              </div>
-              <div className={styles.journeyCard}>
-                <div className={styles.journeyImage}>
-                  <span>SCENE ROUTE</span>
-                  <b>선재 업고 튀어</b>
-                </div>
-                <div className={styles.journeyBody}>
-                  <small>⌖ 수원 화성</small>
-                  <b>장면 속 그곳에서 시작하는 하루</b>
-                  <div>
-                    <span>촬영지 5곳</span>
-                    <span>주변 여행지 3곳</span>
-                  </div>
-                  <strong>여행 살펴보기　›</strong>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className={styles.heroFooter}>
+          <a href="#experience" className={styles.exploreLink}>
+            프로젝트 살펴보기 <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
