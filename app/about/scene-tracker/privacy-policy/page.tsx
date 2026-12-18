@@ -3,18 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../scene-tracker.module.css";
 import styles from "./privacy-policy.module.css";
+import {
+  PolicyLanguageSwitch,
+  policyAlternates,
+} from "./policy-language-switch";
 
 export const metadata: Metadata = {
   title: "개인정보 처리방침 | Scene Tracker",
   description:
     "Scene Tracker가 처리하는 개인정보의 항목, 목적, 보유기간과 이용자 권리를 안내합니다.",
-  alternates: {
-    canonical: "https://etfactory.dev/about/scene-tracker/privacy-policy",
-    languages: {
-      "ko-KR": "https://etfactory.dev/about/scene-tracker/privacy-policy",
-      "en-US": "https://etfactory.dev/about/scene-tracker/privacy-policy/en",
-    },
-  },
+  alternates: policyAlternates("ko"),
 };
 
 const sections = [
@@ -46,9 +44,9 @@ const processingRows = [
   ],
   [
     "인증 세션",
-    "리프레시 토큰 해시, 만료·폐기·MFA 확인 시각",
-    "로그인 유지·보안",
-    "로그아웃·탈퇴 또는 최대 30일",
+    "리프레시 토큰 해시, 직전 리프레시 토큰 해시·회전 시각, 만료·절대 만료·폐기·MFA 확인 시각",
+    "로그인 유지·보안(토큰 재사용 탐지)",
+    "로그인 유지 중 보관(로그인 후 최대 180일, 30일 미사용 시 만료). 만료 후 1시간 이내, 로그아웃·폐기 후 2시간 이내 정기 파기, 탈퇴 시 즉시 삭제",
   ],
   [
     "인증 작업",
@@ -114,18 +112,7 @@ export default function SceneTrackerPrivacyPolicyPage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <nav className={styles.languageSwitch} aria-label="문서 언어 선택">
-            <span className={styles.languageButtonActive} aria-current="page">
-              한국어
-            </span>
-            <Link
-              href="/about/scene-tracker/privacy-policy/en"
-              className={styles.languageButton}
-              hrefLang="en"
-            >
-              English
-            </Link>
-          </nav>
+          <PolicyLanguageSwitch current="ko" ariaLabel="문서 언어 선택" />
           <Link href="/about/scene-tracker" className={styles.backLink}>
             프로젝트로 돌아가기 <span aria-hidden="true">↗</span>
           </Link>
@@ -135,7 +122,7 @@ export default function SceneTrackerPrivacyPolicyPage() {
       <section className={styles.hero} aria-labelledby="policy-title">
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>
-            PRIVACY POLICY · VERSION 2026-09-15.1
+            PRIVACY POLICY · VERSION 2026-12-26.1
           </p>
           <h1 id="policy-title">개인정보 처리방침</h1>
           <p className={styles.heroCopy}>
@@ -149,11 +136,11 @@ export default function SceneTrackerPrivacyPolicyPage() {
             </div>
             <div>
               <dt>공고일</dt>
-              <dd>2026년 9월 15일</dd>
+              <dd>2026년 12월 26일</dd>
             </div>
             <div>
               <dt>시행일</dt>
-              <dd>2026년 9월 15일</dd>
+              <dd>2026년 12월 26일</dd>
             </div>
           </dl>
         </div>
@@ -547,6 +534,8 @@ export default function SceneTrackerPrivacyPolicyPage() {
               전자적 정보를 삭제합니다. 회원 탈퇴 요청 시 이메일·비밀번호
               해시·MFA 정보는 즉시 삭제하거나 복구할 수 없는 무작위 값으로
               치환하고 인증 세션·인증 작업·동의 이력은 즉시 삭제합니다.
+              로그아웃·폐기되거나 만료된 인증 세션은 매시간 실행하는 정기 파기
+              작업으로 삭제합니다.
             </p>
             <p>
               계정·서버 방문 기록·촬영지 제보 원본·근거·검수 이력은 즉시 일반
@@ -571,6 +560,11 @@ export default function SceneTrackerPrivacyPolicyPage() {
               <li>scrypt 기반 비밀번호 단방향 해시</li>
               <li>짧은 수명의 서명 액세스 토큰과 회전형 리프레시 토큰</li>
               <li>모바일 SecureStore 토큰 저장과 로그아웃 시 서버 세션 폐기</li>
+              <li>
+                리프레시 토큰 재사용 탐지 시 세션 폐기와 로그인 후 최대 180일
+                세션 절대 만료
+              </li>
+              <li>만료·폐기 인증 세션 매시간 파기</li>
               <li>관리자 API 역할 기반 접근 제한과 TOTP 추가 인증</li>
               <li>운영환경 HTTPS, 별도 비밀키와 요청 횟수 제한</li>
               <li>단일 사용·단기 만료 이메일 인증 코드 HMAC 저장</li>
@@ -643,12 +637,19 @@ export default function SceneTrackerPrivacyPolicyPage() {
           <section id="changes" className={styles.policySection}>
             <h2>11. 처리방침 변경</h2>
             <p>
-              이 처리방침은 2026년 9월 15일부터 적용됩니다. 중요한 변경은 적용
+              이 처리방침은 2026년 12월 26일부터 적용됩니다. 중요한 변경은 적용
               전에 앱 공지 등을 통해 안내하고 이전 버전과 변경 이력을 확인할 수
               있도록 관리합니다.
             </p>
             <h3>변경 이력</h3>
             <ul className={styles.historyList}>
+              <li>
+                <time dateTime="2026-12-26">2026.12.26</time>
+                <span>
+                  인증 세션 보관 항목·기간(로그인 후 최대 180일)을 명시하고
+                  일본어·중국어 번역본을 제공했습니다.
+                </span>
+              </li>
               <li><time dateTime="2026-09-15">2026.09.15</time><span>선택형 해외 장소정보 베타의 참여 설정·누적 한도·Gemini 해외 조사·공용 장소정보 저장·공개 API 전달 범위와 AI 코스 순서 추천의 일시 처리·거리표 전달 범위를 명시했습니다.</span></li>
               <li>
                 <time dateTime="2026-09-03">2026.09.03</time>

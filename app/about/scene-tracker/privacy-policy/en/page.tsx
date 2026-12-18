@@ -3,18 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../../scene-tracker.module.css";
 import styles from "../privacy-policy.module.css";
+import {
+  PolicyLanguageSwitch,
+  policyAlternates,
+} from "../policy-language-switch";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Scene Tracker",
   description:
     "Learn what personal data Scene Tracker processes, why it is processed, how long it is retained, and how to exercise your rights.",
-  alternates: {
-    canonical: "https://etfactory.dev/about/scene-tracker/privacy-policy/en",
-    languages: {
-      "ko-KR": "https://etfactory.dev/about/scene-tracker/privacy-policy",
-      "en-US": "https://etfactory.dev/about/scene-tracker/privacy-policy/en",
-    },
-  },
+  alternates: policyAlternates("en"),
 };
 
 const sections = [
@@ -46,9 +44,9 @@ const processingRows = [
   ],
   [
     "Authentication session",
-    "Refresh-token hash; session expiry, revocation, and MFA verification times",
-    "Sign-in continuity and security",
-    "Until sign-out, account deletion, or a maximum of 30 days",
+    "Refresh-token hash; previous refresh-token hash and rotation time; session expiry, absolute expiry, revocation, and MFA verification times",
+    "Sign-in continuity and security, including token-reuse detection",
+    "Kept while signed in, for up to 180 days from sign-in (expires after 30 days without use); deleted by the hourly cleanup within one hour after expiry or within two hours after sign-out or revocation, and immediately on account deletion",
   ],
   [
     "Authentication action",
@@ -114,18 +112,7 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <nav className={styles.languageSwitch} aria-label="Document language">
-            <Link
-              href="/about/scene-tracker/privacy-policy"
-              className={styles.languageButton}
-              hrefLang="ko"
-            >
-              한국어
-            </Link>
-            <span className={styles.languageButtonActive} aria-current="page">
-              English
-            </span>
-          </nav>
+          <PolicyLanguageSwitch current="en" ariaLabel="Document language" />
           <Link href="/about/scene-tracker" className={styles.backLink}>
             Back to project <span aria-hidden="true">↗</span>
           </Link>
@@ -135,7 +122,7 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
       <section className={styles.hero} aria-labelledby="policy-title">
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>
-            PRIVACY POLICY · VERSION 2026-09-15.1
+            PRIVACY POLICY · VERSION 2026-12-26.1
           </p>
           <h1 id="policy-title">Privacy Policy</h1>
           <p className={styles.heroCopy}>
@@ -150,11 +137,11 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
             </div>
             <div>
               <dt>Published</dt>
-              <dd>September 15, 2026</dd>
+              <dd>December 26, 2026</dd>
             </div>
             <div>
               <dt>Effective</dt>
-              <dd>September 15, 2026</dd>
+              <dd>December 26, 2026</dd>
             </div>
           </dl>
         </div>
@@ -612,7 +599,9 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
               account-deletion request, the email address, password hash, and
               MFA information are immediately deleted or replaced with
               irreversible random values, and sessions, authentication actions,
-              and consent records are immediately deleted.
+              and consent records are immediately deleted. Signed-out,
+              revoked, or expired authentication sessions are deleted by an
+              hourly scheduled cleanup.
             </p>
             <p>
               The account, server-side visit records, original submissions,
@@ -642,6 +631,11 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
                 Refresh-token hashes stored on the server and invalidated at
                 sign-out
               </li>
+              <li>
+                Session revocation on refresh-token reuse and a 180-day absolute
+                session lifetime from sign-in
+              </li>
+              <li>Hourly deletion of expired or revoked sessions</li>
               <li>Authentication tokens stored in SecureStore</li>
               <li>Role-based administrator access controls</li>
               <li>HTTPS and separate production secrets</li>
@@ -726,13 +720,21 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
           <section id="changes" className={styles.policySection}>
             <h2>11. Changes to this Policy</h2>
             <p>
-              This Policy takes effect on September 15, 2026. Material changes
+              This Policy takes effect on December 26, 2026. Material changes
               will be announced in the app or through another appropriate notice
               before they take effect, and prior versions and revision history
               will be maintained.
             </p>
             <h3>Revision history</h3>
             <ul className={styles.historyList}>
+              <li>
+                <time dateTime="2026-12-26">2026.12.26</time>
+                <span>
+                  Specified authentication-session data items and retention (up
+                  to 180 days from sign-in) and provided Japanese and Chinese
+                  translations.
+                </span>
+              </li>
               <li><time dateTime="2026-09-15">2026.09.15</time><span>Added optional international place beta preferences, cumulative limits, Gemini overseas research, shared place storage, public API data scope, and temporary processing/distance-matrix sharing for AI course-order suggestions.</span></li>
               <li>
                 <time dateTime="2026-09-03">2026.09.03</time>

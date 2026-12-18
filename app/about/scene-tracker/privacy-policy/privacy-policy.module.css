@@ -47,6 +47,8 @@
   font-weight: 800;
   letter-spacing: 0.02em;
   text-decoration: none;
+  white-space: nowrap;
+  flex: none;
 }
 
 .languageButton {
@@ -642,7 +644,14 @@
   .languageButton,
   .languageButtonActive {
     min-height: 32px;
-    padding: 0 11px;
+    padding: 0 9px;
+  }
+
+  /* Five document languages: scroll horizontally instead of overflowing the header. */
+  .languageSwitch {
+    max-width: calc(100vw - 104px);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .hero {
