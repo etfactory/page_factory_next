@@ -41,7 +41,7 @@ export default function StartSection({ locale = "ko" }: { locale?: "ko" | "en" }
               width={281}
               height={281}
               sizes="(min-width: 1024px) 258px, (min-width: 768px) 201px, 103px"
-              className={`theme-logo ${styles.logoImage}`}
+              className={styles.logoImage}
             />
           </div>
         </div>
