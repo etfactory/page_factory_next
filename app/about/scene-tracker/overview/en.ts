@@ -90,14 +90,14 @@ export const en: OverviewCopy = {
   },
   status: {
     title: ["From search to visit records,", "a travel app that keeps improving after launch."],
-    body: "Scene Tracker provides main screens in Korean and English, linked travel information, title search autocomplete and stamps based on visit records. Version 1.0.4 added AI visit-order suggestions. Version 1.1.0 improved search for titles with the same name and the screen layout on iPhone Duo, and refined visit records and screen navigation. Data providers are listed on the place details screen. Personalized ranking recommendations and real travel-route optimization are being considered for the future, and the version you can install is available on the App Store.",
+    body: "The app is available in five languages: Korean, English, Japanese, Simplified Chinese and Traditional Chinese. Place, weather and filming-location details follow the chosen language through the Korea Tourism Organization's multilingual API and machine translation. Scene Tracker also provides linked travel information, title search autocomplete and stamps based on visit records. Version 1.0.4 added AI visit-order suggestions. Version 1.1.0 improved search for titles with the same name and the screen layout on iPhone Duo, and refined visit records and screen navigation. Data providers are listed on the place details screen. Personalized ranking recommendations and real travel-route optimization are being considered for the future, and the version you can install is available on the App Store.",
     implemented: {
-      summary: "Main screens in Korean and English",
-      detail: "Search autocomplete · Courses · Map links · Visit records · Stamps",
+      summary: "5 languages: Korean, English, Japanese, Simplified and Traditional Chinese",
+      detail: "Multilingual place, weather and filming-location details · Search autocomplete · Courses · Map links · Visit records · Stamps",
     },
     planned: {
       summary: "Features under consideration",
-      detail: "Personalized ranking recommendations · Real travel-route optimization · More languages",
+      detail: "Personalized ranking recommendations · Real travel-route optimization",
     },
     stack: {
       travelData: "Travel information · Filming-location information · Korea Meteorological Administration weather",

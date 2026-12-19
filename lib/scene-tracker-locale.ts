@@ -22,11 +22,15 @@ export const SCENE_TRACKER_PAGES = {
   overview: SCENE_TRACKER_PATH,
   privacyPolicy: `${SCENE_TRACKER_PATH}/privacy-policy`,
   accountDeletion: `${SCENE_TRACKER_PATH}/account-deletion`,
+  updates: `${SCENE_TRACKER_PATH}/updates`,
 } as const;
 
 export type SceneTrackerPage = keyof typeof SCENE_TRACKER_PAGES;
 
-/** Cookie that stores the visitor's explicit language choice from the switcher. */
+/**
+ * Cookie that stores the visitor's explicit language choice from the switcher.
+ * Every page family lives under the Scene Tracker path, so the choice carries across all of them.
+ */
 export const SCENE_TRACKER_LOCALE_COOKIE = {
   name: "st_locale",
   maxAgeSeconds: 60 * 60 * 24 * 365,

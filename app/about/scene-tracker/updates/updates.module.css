@@ -4,11 +4,8 @@
 .brand img { width: auto; height: 18px; }
 .brand span { width: 1px; height: 18px; background: var(--scene-line); }
 .actions { display: flex; align-items: center; gap: 22px; }
-.language { display: flex; padding: 3px; border: 1px solid var(--scene-line); border-radius: 999px; gap: 2px; }
-.language a, .language span { display: inline-flex; min-height: 34px; padding: 0 14px; align-items: center; border-radius: 999px; color: var(--scene-muted); font: 800 11px/1 var(--pf-font-mono); text-decoration: none; }
-.language .active { background: var(--scene-primary); color: #fff; }
 .back { color: var(--scene-ink); font-size: 12px; font-weight: 700; text-decoration: none; }
-.back:hover, .language a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero { padding: 100px max(24px, calc((100vw - 1200px) / 2)) 92px; background: var(--scene-primary); color: #fff; }
 .eyebrow { margin: 0 0 24px; color: #c8f1e9; font: 800 11px/1.4 var(--pf-font-mono); letter-spacing: .16em; }
 .hero h1 { margin: 0; font-size: clamp(48px, 7vw, 82px); line-height: 1.08; letter-spacing: -.055em; }

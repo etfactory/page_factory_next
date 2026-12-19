@@ -8,6 +8,7 @@ const families = [
   "/about/scene-tracker",
   "/about/scene-tracker/privacy-policy",
   "/about/scene-tracker/account-deletion",
+  "/about/scene-tracker/updates",
 ];
 
 // [description, request headers, expected locale subpath or null for the Korean base page]
@@ -62,3 +63,31 @@ for (const family of families) {
     });
   }
 }
+
+for (const locale of ["ja", "zh-cn", "zh-tw"]) {
+  test(`/about/scene-tracker/${locale} links to the release notes in its own language`, async () => {
+    const response = await fetch(new URL(`/about/scene-tracker/${locale}`, baseURL), { redirect: "manual" });
+    assert.equal(response.status, 200);
+    const page = await response.text();
+    assert.match(page, new RegExp(`href="/about/scene-tracker/updates/${locale}"`));
+    assert.doesNotMatch(page, /href="\/about\/scene-tracker\/updates\/en"/);
+  });
+}
+
+test("release notes switcher links every language version", async () => {
+  const response = await fetch(new URL("/about/scene-tracker/updates/ja", baseURL), { redirect: "manual" });
+  const page = await response.text();
+  for (const path of ["", "/en", "/ja", "/zh-cn", "/zh-tw"]) {
+    assert.match(page, new RegExp(`href="/about/scene-tracker/updates${path}"`), `switcher link ${path || "(ko)"}`);
+  }
+  assert.match(page, /<link rel="canonical" href="https:\/\/etfactory.dev\/about\/scene-tracker\/updates\/ja"/);
+});
+
+test("a language chosen on another page carries to the release notes", async () => {
+  const response = await fetch(new URL("/about/scene-tracker/updates", baseURL), {
+    headers: { "accept-language": "ko-KR", cookie: "st_locale=zh-cn" },
+    redirect: "manual",
+  });
+  assert.equal(response.status, 307);
+  assert.equal(new URL(response.headers.get("location"), baseURL).pathname, "/about/scene-tracker/updates/zh-cn");
+});

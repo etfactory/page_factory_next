@@ -97,5 +97,6 @@ export const config = {
     '/about/scene-tracker',
     '/about/scene-tracker/privacy-policy',
     '/about/scene-tracker/account-deletion',
+    '/about/scene-tracker/updates',
   ],
 };

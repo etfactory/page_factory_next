@@ -28,7 +28,6 @@ const COPY: Record<SceneTrackerLocale, OverviewCopy> = {
 
 const APP_STORE_URL =
   "https://apps.apple.com/kr/app/scene-tracker-filming-location/id6805334478";
-const UPDATES_PATH = "/about/scene-tracker/updates";
 
 const FEATURE_ICONS = ["film", "compass", "sliders", "route", "visit", "submission"];
 const STEP_LABELS = ["SCENE", "EVIDENCE", "PLAN", "VISIT", "RECORD"];
@@ -43,14 +42,6 @@ export function overviewMetadata(locale: SceneTrackerLocale): Metadata {
     ...COPY[locale].metadata,
     alternates: sceneTrackerAlternates("overview", locale),
   };
-}
-
-/**
- * Returns the release-notes path for a locale; only Korean and English exist.
- * @param locale Locale of the project page
- */
-function updatesPath(locale: SceneTrackerLocale) {
-  return locale === "ko" ? UPDATES_PATH : `${UPDATES_PATH}/en`;
 }
 
 /**
@@ -75,6 +66,7 @@ export function SceneTrackerOverview({ locale }: { locale: SceneTrackerLocale })
   const htmlLang =
     SCENE_TRACKER_LOCALES.find(({ code }) => code === locale)?.hrefLang ?? "ko";
   const privacyPath = sceneTrackerPath("privacyPolicy", locale);
+  const updatesPath = sceneTrackerPath("updates", locale);
   const stack = [
     ["Mobile", "React Native · Expo Router · TypeScript"],
     ["API", "NestJS · Zod · TanStack Query"],
@@ -102,7 +94,7 @@ export function SceneTrackerOverview({ locale }: { locale: SceneTrackerLocale })
           <a href="#experience">Experience</a>
           <a href="#system">System</a>
           <a href="#status">Status</a>
-          <Link href={updatesPath(locale)}>Updates</Link>
+          <Link href={updatesPath}>Updates</Link>
           <Link href={privacyPath}>Privacy</Link>
         </nav>
         <div className={styles.headerActions}>
@@ -243,7 +235,7 @@ export function SceneTrackerOverview({ locale }: { locale: SceneTrackerLocale })
         <div className={styles.statusGrid}>
           <div className={styles.progressCard}>
             <span>IMPLEMENTED</span>
-            <strong>KO·EN</strong>
+            <strong>×5</strong>
             <p>{copy.status.implemented.summary}</p>
             <div><i /></div>
             <small>{copy.status.implemented.detail}</small>
@@ -290,7 +282,7 @@ export function SceneTrackerOverview({ locale }: { locale: SceneTrackerLocale })
             {copy.cta.privacy}
           </Link>
           <span aria-hidden="true">·</span>
-          <Link href={updatesPath(locale)} className={styles.privacyLink}>
+          <Link href={updatesPath} className={styles.privacyLink}>
             {copy.cta.updates}
           </Link>
         </div>
