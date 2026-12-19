@@ -3,16 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../../scene-tracker.module.css";
 import styles from "../privacy-policy.module.css";
-import {
-  PolicyLanguageSwitch,
-  policyAlternates,
-} from "../policy-language-switch";
+import { sceneTrackerAlternates } from "@/lib/scene-tracker-locale";
+import { SceneTrackerLocaleSwitch } from "../../locale-switch";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Scene Tracker",
   description:
     "Learn what personal data Scene Tracker processes, why it is processed, how long it is retained, and how to exercise your rights.",
-  alternates: policyAlternates("en"),
+  alternates: sceneTrackerAlternates("privacyPolicy", "en"),
 };
 
 const sections = [
@@ -97,7 +95,7 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
     <div className={`${sceneStyles.page} ${styles.policyPage}`} lang="en">
       <header className={styles.header}>
         <Link
-          href="/about/scene-tracker"
+          href="/about/scene-tracker/en"
           className={styles.brand}
           aria-label="Scene Tracker project page"
         >
@@ -112,8 +110,12 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <PolicyLanguageSwitch current="en" ariaLabel="Document language" />
-          <Link href="/about/scene-tracker" className={styles.backLink}>
+          <SceneTrackerLocaleSwitch
+            page="privacyPolicy"
+            current="en"
+            ariaLabel="Document language"
+          />
+          <Link href="/about/scene-tracker/en" className={styles.backLink}>
             Back to project <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -661,7 +663,7 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
               account in Account Management, and may edit or delete visit dates
               and notes in Visit History. A user who cannot access the app may
               request deletion at the{" "}
-              <Link href="/about/scene-tracker/account-deletion">
+              <Link href="/about/scene-tracker/account-deletion/en">
                 public account-deletion page
               </Link>{" "}
               by confirming the registered email address and current password.
@@ -822,7 +824,7 @@ export default function SceneTrackerPrivacyPolicyEnglishPage() {
           <p>SCENE TRACKER · PRIVACY POLICY</p>
           <span>Contact factory@etfactory.dev</span>
         </div>
-        <Link href="/about/scene-tracker">View project page</Link>
+        <Link href="/about/scene-tracker/en">View project page</Link>
       </footer>
     </div>
   );

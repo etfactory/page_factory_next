@@ -3,16 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../../scene-tracker.module.css";
 import styles from "../privacy-policy.module.css";
-import {
-  PolicyLanguageSwitch,
-  policyAlternates,
-} from "../policy-language-switch";
+import { sceneTrackerAlternates } from "@/lib/scene-tracker-locale";
+import { SceneTrackerLocaleSwitch } from "../../locale-switch";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー | Scene Tracker",
   description:
     "Scene Trackerが処理する個人情報の項目、処理の目的、保有期間、および利用者の権利の行使方法についてご案内します。",
-  alternates: policyAlternates("ja"),
+  alternates: sceneTrackerAlternates("privacyPolicy", "ja"),
 };
 
 const sections = [
@@ -97,7 +95,7 @@ export default function SceneTrackerPrivacyPolicyJapanesePage() {
     <div className={`${sceneStyles.page} ${styles.policyPage}`} lang="ja">
       <header className={styles.header}>
         <Link
-          href="/about/scene-tracker"
+          href="/about/scene-tracker/ja"
           className={styles.brand}
           aria-label="Scene Tracker プロジェクトページ"
         >
@@ -112,8 +110,12 @@ export default function SceneTrackerPrivacyPolicyJapanesePage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <PolicyLanguageSwitch current="ja" ariaLabel="文書の言語" />
-          <Link href="/about/scene-tracker" className={styles.backLink}>
+          <SceneTrackerLocaleSwitch
+            page="privacyPolicy"
+            current="ja"
+            ariaLabel="文書の言語"
+          />
+          <Link href="/about/scene-tracker/ja" className={styles.backLink}>
             プロジェクトに戻る <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -528,7 +530,7 @@ export default function SceneTrackerPrivacyPolicyJapanesePage() {
             <h2>9. 利用者の権利とその行使方法</h2>
             <p>
               会員は「アカウント管理」でアカウント情報の確認、ログアウトまたは退会を行うことができ、「訪問履歴」で訪問日とメモの編集または削除を行うことができます。アプリにアクセスできない場合は、登録したメールアドレスと現在のパスワードを確認したうえで、
-              <Link href="/about/scene-tracker/account-deletion">
+              <Link href="/about/scene-tracker/account-deletion/ja">
                 公開アカウント削除ページ
               </Link>
               から削除を要求できます。
@@ -669,7 +671,7 @@ export default function SceneTrackerPrivacyPolicyJapanesePage() {
           <p>SCENE TRACKER · PRIVACY POLICY</p>
           <span>お問い合わせ factory@etfactory.dev</span>
         </div>
-        <Link href="/about/scene-tracker">プロジェクトページを見る</Link>
+        <Link href="/about/scene-tracker/ja">プロジェクトページを見る</Link>
       </footer>
     </div>
   );

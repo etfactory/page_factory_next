@@ -3,16 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../scene-tracker.module.css";
 import styles from "./privacy-policy.module.css";
-import {
-  PolicyLanguageSwitch,
-  policyAlternates,
-} from "./policy-language-switch";
+import { sceneTrackerAlternates } from "@/lib/scene-tracker-locale";
+import { SceneTrackerLocaleSwitch } from "../locale-switch";
 
 export const metadata: Metadata = {
   title: "개인정보 처리방침 | Scene Tracker",
   description:
     "Scene Tracker가 처리하는 개인정보의 항목, 목적, 보유기간과 이용자 권리를 안내합니다.",
-  alternates: policyAlternates("ko"),
+  alternates: sceneTrackerAlternates("privacyPolicy", "ko"),
 };
 
 const sections = [
@@ -112,7 +110,11 @@ export default function SceneTrackerPrivacyPolicyPage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <PolicyLanguageSwitch current="ko" ariaLabel="문서 언어 선택" />
+          <SceneTrackerLocaleSwitch
+            page="privacyPolicy"
+            current="ko"
+            ariaLabel="문서 언어 선택"
+          />
           <Link href="/about/scene-tracker" className={styles.backLink}>
             프로젝트로 돌아가기 <span aria-hidden="true">↗</span>
           </Link>

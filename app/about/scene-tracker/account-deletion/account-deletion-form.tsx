@@ -4,13 +4,16 @@
 import { FormEvent, useState } from "react";
 
 import styles from "./account-deletion.module.css";
+import type { AccountDeletionFormCopy } from "./content/types";
 
 type AccountDeletionFormProps = {
   apiBaseUrl: string | null;
+  copy: AccountDeletionFormCopy;
 };
 
 export default function AccountDeletionForm({
   apiBaseUrl,
+  copy,
 }: AccountDeletionFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,13 +28,11 @@ export default function AccountDeletionForm({
     setError(null);
 
     if (!apiBaseUrl) {
-      setError(
-        "웹 계정 삭제 연결을 준비하고 있습니다. 아래 문의 이메일을 이용해주세요.",
-      );
+      setError(copy.notConfigured);
       return;
     }
     if (!confirmed) {
-      setError("삭제 내용을 확인하고 동의해주세요.");
+      setError(copy.confirmRequired);
       return;
     }
 
@@ -46,17 +47,15 @@ export default function AccountDeletionForm({
       });
 
       if (!response.ok) {
-        throw new Error("계정 정보가 올바르지 않거나 이미 삭제되었습니다.");
+        setError(copy.rejected);
+        return;
       }
 
       setPassword("");
       setCompleted(true);
-    } catch (requestError) {
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "계정 삭제 요청을 처리하지 못했습니다. 잠시 후 다시 시도해주세요.",
-      );
+    } catch {
+      // Network failure: the browser's own error text is not localized.
+      setError(copy.failed);
     } finally {
       setPending(false);
     }
@@ -66,12 +65,8 @@ export default function AccountDeletionForm({
     return (
       <div className={styles.success} role="status" aria-live="polite">
         <span aria-hidden="true">✓</span>
-        <h2>계정 삭제 요청을 완료했습니다</h2>
-        <p>
-          이메일과 인증정보는 즉시 삭제·비식별 처리되었습니다. 서버 방문 기록과
-          촬영지 제보 원본은 일반 조회에서 즉시 제외되며 30일 이내 영구
-          삭제됩니다.
-        </p>
+        <h2>{copy.successTitle}</h2>
+        <p>{copy.successBody}</p>
       </div>
     );
   }
@@ -79,7 +74,7 @@ export default function AccountDeletionForm({
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.field}>
-        <label htmlFor="deletion-email">가입 이메일</label>
+        <label htmlFor="deletion-email">{copy.emailLabel}</label>
         <input
           id="deletion-email"
           name="email"
@@ -90,12 +85,12 @@ export default function AccountDeletionForm({
           onChange={(event) => setEmail(event.target.value)}
           required
           maxLength={254}
-          placeholder="가입한 이메일 주소"
+          placeholder={copy.emailPlaceholder}
         />
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="deletion-password">현재 비밀번호</label>
+        <label htmlFor="deletion-password">{copy.passwordLabel}</label>
         <input
           id="deletion-password"
           name="password"
@@ -105,7 +100,7 @@ export default function AccountDeletionForm({
           onChange={(event) => setPassword(event.target.value)}
           required
           maxLength={128}
-          placeholder="현재 비밀번호"
+          placeholder={copy.passwordPlaceholder}
         />
       </div>
 
@@ -115,10 +110,7 @@ export default function AccountDeletionForm({
           checked={confirmed}
           onChange={(event) => setConfirmed(event.target.checked)}
         />
-        <span>
-          계정은 복구할 수 없으며 기기에만 저장된 장소·코스·여행 설정은 앱을
-          직접 삭제하거나 초기화해야 한다는 내용을 확인했습니다.
-        </span>
+        <span>{copy.confirmation}</span>
       </label>
 
       {error ? (
@@ -132,12 +124,13 @@ export default function AccountDeletionForm({
         type="submit"
         disabled={pending || !email || !password || !confirmed}
       >
-        {pending ? "삭제 처리 중" : "계정 영구 삭제 요청"}
+        {pending ? copy.submitting : copy.submit}
       </button>
 
       <p className={styles.securityNote}>
-        입력한 비밀번호 원문은 저장하지 않습니다. 반드시 주소창의
-        <strong> etfactory.dev</strong>와 HTTPS 연결을 확인해주세요.
+        {copy.securityBefore}
+        <strong>etfactory.dev</strong>
+        {copy.securityAfter}
       </p>
     </form>
   );

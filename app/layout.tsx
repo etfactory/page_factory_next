@@ -43,7 +43,7 @@ export default function DashboardLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){document.documentElement.lang=location.pathname.endsWith('/en')?'en':'ko';try{var saved=localStorage.getItem('theme');var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light'}catch(e){}})()`,
+            __html: `(function(){var m=location.pathname.match(/\\/(en|ja|zh-cn|zh-tw)$/);document.documentElement.lang=m?{en:'en',ja:'ja','zh-cn':'zh-Hans','zh-tw':'zh-Hant'}[m[1]]:'ko';try{var saved=localStorage.getItem('theme');var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light'}catch(e){}})()`,
           }}
         />
       </head>

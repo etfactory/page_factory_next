@@ -16,53 +16,10 @@
   background: var(--scene-canvas);
 }
 
-.headerActions,
-.languageSwitch {
+.headerActions {
   display: flex;
   align-items: center;
-}
-
-.headerActions {
   gap: 24px;
-}
-
-.languageSwitch {
-  padding: 3px;
-  gap: 2px;
-  border: 1px solid var(--scene-line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--scene-canvas) 88%, white);
-}
-
-.languageButton,
-.languageButtonActive {
-  display: inline-flex;
-  min-height: 34px;
-  padding: 0 13px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-family: var(--pf-font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  white-space: nowrap;
-  flex: none;
-}
-
-.languageButton {
-  color: var(--scene-muted);
-}
-
-.languageButton:hover,
-.languageButton:focus-visible {
-  color: var(--scene-primary-dark);
-}
-
-.languageButtonActive {
-  background: var(--scene-primary);
-  color: #fff;
 }
 
 .brand {
@@ -639,19 +596,6 @@
 
   .headerActions {
     gap: 8px;
-  }
-
-  .languageButton,
-  .languageButtonActive {
-    min-height: 32px;
-    padding: 0 9px;
-  }
-
-  /* Five document languages: scroll horizontally instead of overflowing the header. */
-  .languageSwitch {
-    max-width: calc(100vw - 104px);
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
   .hero {

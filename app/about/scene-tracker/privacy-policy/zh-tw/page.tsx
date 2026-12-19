@@ -3,16 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../../scene-tracker.module.css";
 import styles from "../privacy-policy.module.css";
-import {
-  PolicyLanguageSwitch,
-  policyAlternates,
-} from "../policy-language-switch";
+import { sceneTrackerAlternates } from "@/lib/scene-tracker-locale";
+import { SceneTrackerLocaleSwitch } from "../../locale-switch";
 
 export const metadata: Metadata = {
   title: "隱私權政策 | Scene Tracker",
   description:
     "說明 Scene Tracker 處理哪些個人資料、處理目的、保存期間，以及您如何行使相關權利。",
-  alternates: policyAlternates("zh-tw"),
+  alternates: sceneTrackerAlternates("privacyPolicy", "zh-tw"),
 };
 
 const sections = [
@@ -94,10 +92,10 @@ const processingRows = [
 
 export default function SceneTrackerPrivacyPolicyTraditionalChinesePage() {
   return (
-    <div className={`${sceneStyles.page} ${styles.policyPage}`} lang="zh-TW">
+    <div className={`${sceneStyles.page} ${styles.policyPage}`} lang="zh-Hant">
       <header className={styles.header}>
         <Link
-          href="/about/scene-tracker"
+          href="/about/scene-tracker/zh-tw"
           className={styles.brand}
           aria-label="Scene Tracker 專案頁面"
         >
@@ -112,8 +110,12 @@ export default function SceneTrackerPrivacyPolicyTraditionalChinesePage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <PolicyLanguageSwitch current="zh-tw" ariaLabel="文件語言" />
-          <Link href="/about/scene-tracker" className={styles.backLink}>
+          <SceneTrackerLocaleSwitch
+            page="privacyPolicy"
+            current="zh-tw"
+            ariaLabel="文件語言"
+          />
+          <Link href="/about/scene-tracker/zh-tw" className={styles.backLink}>
             返回專案 <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -514,7 +516,7 @@ export default function SceneTrackerPrivacyPolicyTraditionalChinesePage() {
             <h2>9. 您的權利及行使方式</h2>
             <p>
               會員可在「管理帳號」中查看帳號資訊、登出或刪除帳號，並可在「打卡紀錄」中修改或刪除造訪日期與備註。無法存取 App 的使用者，可在{" "}
-              <Link href="/about/scene-tracker/account-deletion">
+              <Link href="/about/scene-tracker/account-deletion/zh-tw">
                 公開的帳號刪除頁面
               </Link>{" "}
               確認註冊時的電子郵件地址與目前密碼後，要求刪除帳號。
@@ -649,7 +651,7 @@ export default function SceneTrackerPrivacyPolicyTraditionalChinesePage() {
           <p>SCENE TRACKER · PRIVACY POLICY</p>
           <span>聯絡信箱 factory@etfactory.dev</span>
         </div>
-        <Link href="/about/scene-tracker">查看專案頁面</Link>
+        <Link href="/about/scene-tracker/zh-tw">查看專案頁面</Link>
       </footer>
     </div>
   );

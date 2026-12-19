@@ -52,6 +52,18 @@
 
 .policyLink {
   gap: 8px;
+  flex: none;
+}
+
+.headerActions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  flex: none;
 }
 
 .hero {
@@ -285,6 +297,11 @@
     display: none;
   }
 
+  .header {
+    gap: 16px;
+  }
+
+
   .shell {
     width: calc(100% - 48px);
     padding: 72px 0 88px;
@@ -303,5 +320,28 @@
     align-items: flex-start;
     justify-content: center;
     gap: 12px;
+  }
+}
+
+/* Phones: brand and language dropdown share the first row, the policy link moves to a second row. */
+@media (max-width: 640px) {
+  .header {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .headerActions {
+    display: contents;
+  }
+
+  .header::after {
+    content: "";
+    flex-basis: 100%;
+  }
+
+  .policyLink {
+    order: 1;
   }
 }

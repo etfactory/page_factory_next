@@ -3,16 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import sceneStyles from "../../scene-tracker.module.css";
 import styles from "../privacy-policy.module.css";
-import {
-  PolicyLanguageSwitch,
-  policyAlternates,
-} from "../policy-language-switch";
+import { sceneTrackerAlternates } from "@/lib/scene-tracker-locale";
+import { SceneTrackerLocaleSwitch } from "../../locale-switch";
 
 export const metadata: Metadata = {
   title: "隐私政策 | Scene Tracker",
   description:
     "了解 Scene Tracker 处理哪些个人信息、处理目的、保存期限以及如何行使您的权利。",
-  alternates: policyAlternates("zh-cn"),
+  alternates: sceneTrackerAlternates("privacyPolicy", "zh-cn"),
 };
 
 const sections = [
@@ -94,10 +92,10 @@ const processingRows = [
 
 export default function SceneTrackerPrivacyPolicySimplifiedChinesePage() {
   return (
-    <div className={`${sceneStyles.page} ${styles.policyPage}`} lang="zh-CN">
+    <div className={`${sceneStyles.page} ${styles.policyPage}`} lang="zh-Hans">
       <header className={styles.header}>
         <Link
-          href="/about/scene-tracker"
+          href="/about/scene-tracker/zh-cn"
           className={styles.brand}
           aria-label="Scene Tracker 项目页面"
         >
@@ -112,8 +110,12 @@ export default function SceneTrackerPrivacyPolicySimplifiedChinesePage() {
           <b>SCENE TRACKER</b>
         </Link>
         <div className={styles.headerActions}>
-          <PolicyLanguageSwitch current="zh-cn" ariaLabel="文档语言" />
-          <Link href="/about/scene-tracker" className={styles.backLink}>
+          <SceneTrackerLocaleSwitch
+            page="privacyPolicy"
+            current="zh-cn"
+            ariaLabel="文档语言"
+          />
+          <Link href="/about/scene-tracker/zh-cn" className={styles.backLink}>
             返回项目 <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -531,7 +533,7 @@ export default function SceneTrackerPrivacyPolicySimplifiedChinesePage() {
             <h2>9. 您的权利及行使方式</h2>
             <p>
               会员可在“管理账号”中查看账号信息、退出登录或注销账号，并可在“打卡记录”中编辑或删除打卡日期和备注。无法访问应用的用户，可在{" "}
-              <Link href="/about/scene-tracker/account-deletion">
+              <Link href="/about/scene-tracker/account-deletion/zh-cn">
                 公开账号注销页面
               </Link>{" "}
               通过确认注册电子邮箱地址和当前密码申请注销账号。
@@ -671,7 +673,7 @@ export default function SceneTrackerPrivacyPolicySimplifiedChinesePage() {
           <p>SCENE TRACKER · PRIVACY POLICY</p>
           <span>联系方式 factory@etfactory.dev</span>
         </div>
-        <Link href="/about/scene-tracker">查看项目页面</Link>
+        <Link href="/about/scene-tracker/zh-cn">查看项目页面</Link>
       </footer>
     </div>
   );

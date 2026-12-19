@@ -7,6 +7,20 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "./theme-toggle";
 import LanguageToggle from "./language-toggle";
 
+// Locale path suffixes and their document languages; other paths are Korean.
+const DOCUMENT_LANGS: Record<string, string> = {
+  en: "en",
+  ja: "ja",
+  "zh-cn": "zh-Hans",
+  "zh-tw": "zh-Hant",
+};
+
+/** Returns the html lang for a pathname from its trailing locale segment. */
+function documentLangForPath(pathname: string) {
+  const suffix = pathname.match(/\/(en|ja|zh-cn|zh-tw)$/)?.[1];
+  return suffix ? DOCUMENT_LANGS[suffix] : "ko";
+}
+
 export default function Navigator() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,9 +28,11 @@ export default function Navigator() {
   const isHome = pathname === "/" || pathname === "/en";
   const homePath = isEnglish ? "/en" : "/";
 
+  const documentLang = documentLangForPath(pathname);
+
   useEffect(() => {
-    document.documentElement.lang = isEnglish ? "en" : "ko";
-  }, [isEnglish]);
+    document.documentElement.lang = documentLang;
+  }, [documentLang]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
